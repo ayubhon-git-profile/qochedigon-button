@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f2f5;
+            font-family: sans-serif;
+            overflow: hidden; /* Чтобы не появлялись полосы прокрутки */
+        }
+
+        #run-btn {
+            position: absolute; /* Важно! Позволяет кнопке свободно двигаться */
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #ff4757;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.1s ease; /* Небольшая плавность движения */
+        }
+    </style>
+</head>
+<body>
+
+    <button id="run-btn"> <a href="https://share.google/oGxcJKp0GQEzoBDHH"></a>Нажми меня!</button>
+
+    <script>
+        const btn = document.getElementById('run-btn');
+
+        btn.addEventListener('mouseover', function() {
+            // Получаем размеры окна браузера
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+
+            // Получаем размеры самой кнопки (чтобы она не вылезала за края экрана)
+            const btnWidth = btn.offsetWidth;
+            const btnHeight = btn.offsetHeight;
+
+            // Вычисляем случайные координаты с учетом размеров кнопки
+            const randomX = Math.random() * (windowWidth - btnWidth);
+            const randomY = Math.random() * (windowHeight - btnHeight);
+
+            // Задаем новые координаты кнопке
+            btn.style.left = `${randomX}px`;
+            btn.style.top = `${randomY}px`;
+        });
+
+        // Бонус: если пользователь всё-таки умудрился нажать (например, с тачскрина)
+        btn.addEventListener('click', function() {
+            alert('Ого! Как тебе это удалось? 🎯');
+        });
+    </script>
+
+</body>
+</html>
